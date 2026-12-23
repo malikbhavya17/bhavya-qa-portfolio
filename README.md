@@ -27,7 +27,7 @@ The suite lives in [`tests/`](tests) and follows the **Page Object Model**: sele
 | Layout regression | Floating badges never cover the runner's status or Re-run button (a real bug this suite caught) |
 | Navigation | Each nav link scrolls its section into view and updates the URL |
 | Case studies | Filters narrow and restore the list; the pop-up pages with Next/Previous and arrow keys and closes with Esc; no placeholder text |
-| Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard |
+| Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard; footer and case study link to this repository |
 | Resume | The download is served as a PDF |
 | Mobile (Pixel 7) | The menu opens, navigates and closes; nothing overflows the screen |
 
