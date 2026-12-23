@@ -69,3 +69,13 @@
 @media(max-width:900px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.hero-stats{gap:22px}.hero-stat strong{font-size:24px}.tool-grid{grid-template-columns:1fr}.runner-list{padding:10px 12px}.runner-row{font-size:10px}.contact-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.runner-row.running .runner-status{animation:none}}
+
+/* ── Resume content: 6 skill groups, education ── */
+.skills-grid{grid-template-columns:repeat(3,1fr)}
+.education-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.education-list li{display:flex;align-items:flex-start;gap:10px}
+.education-list svg{color:var(--accent);margin-top:3px;flex:none}
+.education-list b{display:block;font:600 13px var(--display)}
+.education-list small{display:block;color:#859198;font-size:11px}
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.skills-grid{grid-template-columns:1fr 1fr}}

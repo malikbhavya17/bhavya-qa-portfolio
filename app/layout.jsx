@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Bhavya Malik | QA Automation Engineer",
-  description: "QA Automation Engineer specializing in Playwright, JavaScript, API testing, SQL validation and CI/CD.",
+  title: "Bhavya Malik | Senior QA Automation Engineer & SDET",
+  description: "Senior QA Automation Engineer and SDET specialising in Playwright with JavaScript, AI-assisted testing, API and SQL validation, and CI/CD.",
 };
 
 export default function RootLayout({ children }) {

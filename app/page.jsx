@@ -5,17 +5,16 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Check, Code2, Copy, Database, Download, ExternalLink, Github,
   Linkedin, Mail, Menu, MonitorSmartphone, Network, Phone, RotateCcw, ShieldCheck,
-  Terminal, X, Zap,
+  Terminal, X, Zap, Sparkles, Bot, Globe, GraduationCap,
 } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────
-// Edit your details here. Anything starting with "TODO" or
-// "YOUR_" is a placeholder that must be replaced before publishing.
+// Edit your details here. The content below comes from your resume.
 // ─────────────────────────────────────────────────────────────
 const profile = {
   name: "Bhavya Malik",
   initials: "BM",
-  role: "QA Automation Engineer",
+  role: "Senior QA Automation Engineer · SDET",
   location: "Delhi NCR, India · Open to international remote opportunities",
   email: "malikbhavya17@gmail.com",
   phone: "", // Optional: e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
@@ -27,92 +26,103 @@ const profile = {
 
 // Small numbers shown in the hero.
 const heroStats = [
-  { value: "4", suffix: "+", label: "Years in QA" },
-  { value: "5", suffix: "", label: "Testing areas" },
-  { value: "Web", suffix: "+", label: "Mobile platforms" },
+  { value: "4", suffix: "+", label: "Years in QA automation" },
+  { value: "30", suffix: "+", label: "Workflows automated" },
+  { value: "40", suffix: "%", label: "Less manual regression" },
+];
+
+// Results shown in the About section.
+const results = [
+  { value: "95", suffix: "%+", label: "Stable pass rate after fixing flaky tests" },
+  { value: "30", suffix: "%", label: "Faster test authoring with GitHub Copilot" },
+  { value: "25", suffix: "%", label: "More coverage from AI-driven scenario design" },
+  { value: "40", suffix: "%", label: "Less debugging time with LLM-assisted log analysis" },
 ];
 
 // The animated "test runner" card in the hero.
 const runnerChecks = [
-  { label: "Login & session flows", tag: "e2e" },
-  { label: "REST API responses", tag: "api" },
+  { label: "Login & onboarding flows", tag: "e2e" },
+  { label: "REST API payloads & auth", tag: "api" },
   { label: "Database matches UI", tag: "sql" },
-  { label: "iOS & Android layouts", tag: "mobile" },
+  { label: "AI-generated edge cases", tag: "ai" },
   { label: "Regression suite in CI", tag: "ci" },
 ];
 
 const skills = [
-  { title: "Automation", items: ["Playwright", "JavaScript", "Page Object Model", "Data-driven testing", "Reusable test utilities", "Parallel execution"] },
-  { title: "Testing", items: ["Functional testing", "Regression testing", "Smoke testing", "End-to-end testing", "Exploratory testing", "Mobile testing"] },
-  { title: "API & Data", items: ["Postman", "REST API validation", "SQL", "Database validation", "JSON / CSV test data"] },
-  { title: "Tools & Delivery", items: ["Jira", "Azure DevOps", "GitHub", "Jenkins", "GitHub Actions", "Azure CI/CD"] },
+  { title: "AI-Enabled QA", items: ["GitHub Copilot", "ChatGPT / Claude AI", "AI test code generation", "AI test scenario design", "AI test data generation", "Prompt engineering for QA", "AI root-cause analysis"] },
+  { title: "Automation", items: ["Playwright (JavaScript)", "Page Object Model", "Data-driven testing", "Framework design", "Reusable component libraries", "Cross-browser automation"] },
+  { title: "Testing", items: ["Functional", "Regression", "Smoke & sanity", "Integration", "UAT", "Exploratory", "Mobile app", "Cross-browser"] },
+  { title: "API & Data", items: ["REST API testing", "Postman", "Payload validation", "Authentication testing", "Performance testing", "SQL & database validation"] },
+  { title: "CI/CD & Tools", items: ["Jenkins", "GitHub Actions", "Azure DevOps", "Git / GitHub", "BrowserStack", "Playwright Trace Viewer", "Jira", "Azure Boards"] },
+  { title: "Domains", items: ["E-learning", "HRMS", "US health insurance", "Travel & booking", "E-commerce", "WordPress CMS", "Power BI / analytics"] },
 ];
 
 // level: "Daily" | "Regular" | "Learning". Set each one honestly.
 const tools = [
   { name: "Playwright", use: "UI and end-to-end automation", level: "Daily", icon: Code2 },
-  { name: "JavaScript", use: "Test code, helpers and utilities", level: "Daily", icon: Terminal },
-  { name: "Postman", use: "REST API validation", level: "Daily", icon: Network },
-  { name: "SQL", use: "Database and data checks", level: "Daily", icon: Database },
-  { name: "Jira & Azure DevOps", use: "Defects, stories and sprint tracking", level: "Daily", icon: BriefcaseBusiness },
-  { name: "GitHub Actions & Jenkins", use: "Running suites in CI/CD pipelines", level: "Regular", icon: Zap },
+  { name: "JavaScript", use: "Test code, page objects and utilities", level: "Daily", icon: Terminal },
+  { name: "GitHub Copilot", use: "Faster, framework-aligned test code", level: "Daily", icon: Sparkles },
+  { name: "Postman", use: "REST API and auth-flow validation", level: "Daily", icon: Network },
+  { name: "SQL", use: "Backend data and UI-to-DB checks", level: "Daily", icon: Database },
+  { name: "ChatGPT & Claude AI", use: "Scenarios, test data and edge cases", level: "Regular", icon: Bot },
+  { name: "Jenkins & GitHub Actions", use: "Running suites in CI/CD pipelines", level: "Regular", icon: Zap },
+  { name: "BrowserStack", use: "Chrome, Firefox and Edge regression", level: "Regular", icon: Globe },
+  { name: "Jira & Azure DevOps", use: "Defects, triage and sprint tracking", level: "Daily", icon: BriefcaseBusiness },
 ];
 
-// bug: a real (anonymised) bug you found. Recruiters love these, so make them specific.
+// bug (optional): a real, anonymised bug story shown in the case-study pop-up as
+// { issue: "...", found: "...", outcome: "..." }. Add one to any project below.
 const projects = [
   {
-    id: "framework", number: "01", category: "Automation", title: "Playwright Automation Framework",
-    summary: "A maintainable end-to-end automation approach built around reusable page objects and data-driven test execution.",
-    tags: ["Playwright", "JavaScript", "POM", "JSON / CSV"],
-    details: ["Organized tests, page objects, utilities, configuration and test data into clear layers.", "Used reusable locators and shared actions to reduce duplication and simplify maintenance.", "Supported tagged execution for smoke and regression coverage.", "Designed for parallel execution, trace-based debugging and HTML / Allure reporting."],
+    id: "framework", number: "01", category: "Automation", title: "Playwright Framework from Scratch",
+    summary: "The QA team's first automation framework: Playwright and JavaScript with page objects, reusable components and data-driven tests, for e-learning web apps serving US clients.",
+    tags: ["Playwright", "JavaScript", "POM", "Jenkins", "GitHub Actions"],
+    details: ["Designed the framework from scratch with the Page Object Model, reusable components and data-driven tests.", "Automated 30+ critical end-to-end workflows, including login, onboarding, training modules, reporting and leave management.", "Cut manual regression effort by 40% and shortened release cycles.", "Integrated the suites with Jenkins and GitHub Actions for continuous runs in staging and production-like environments."],
     bug: {
-      issue: "TODO: What went wrong? e.g. a test that passed locally but failed randomly in CI.",
-      found: "TODO: How you tracked it down, e.g. Playwright traces showed a race with a slow API call.",
-      outcome: "TODO: What changed, e.g. replaced fixed waits with web-first assertions; flaky failures dropped to zero.",
+      issue: "Some regression tests failed intermittently in CI, so the team could no longer trust a red build.",
+      found: "Stepped through the failing runs in Playwright Trace Viewer to find the timing and waiting problems behind each flaky test.",
+      outcome: "Replaced weak waits with optimised waits and added structured retries; the suite reached a 95%+ stable pass rate.",
     },
     icon: Code2,
   },
   {
-    id: "api", number: "02", category: "API Testing", title: "API Validation Suite",
-    summary: "A structured API testing approach covering response correctness, negative paths and service-level checks.",
-    tags: ["Postman", "REST API", "JSON", "Assertions"],
-    details: ["Validated status codes, response payloads, headers and key business rules.", "Covered positive, negative, boundary and invalid-input scenarios.", "Organized repeatable requests and environment-specific variables.", "Connected API findings with end-to-end user workflows."],
-    bug: {
-      issue: "TODO: e.g. an endpoint returned 200 OK for invalid input instead of a 400 error.",
-      found: "TODO: e.g. found while running boundary-value cases in Postman.",
-      outcome: "TODO: e.g. validation added on the server before release; prevented bad data being saved.",
-    },
+    id: "ai", number: "02", category: "AI in QA", title: "AI-Assisted Test Engineering",
+    summary: "Using GitHub Copilot, ChatGPT and Claude AI to write tests faster, find more edge cases and debug failures sooner.",
+    tags: ["GitHub Copilot", "ChatGPT", "Claude AI", "Prompt engineering"],
+    details: ["First in the QA team to adopt AI-assisted test code generation; cut test authoring time by 30%.", "Wrote Copilot context prompts and instructions tailored to the Playwright POM framework, so the whole team generates code that follows its standards.", "Designed scenarios, test data and edge cases with ChatGPT and Claude AI, raising coverage by 25%.", "Turned plain-English feature descriptions into Playwright scripts, so non-technical stakeholders could contribute test cases.", "Used LLM-assisted log analysis for root-cause analysis, cutting debugging time by 40%."],
+    icon: Sparkles,
+  },
+  {
+    id: "api", number: "03", category: "API & Data", title: "API and Database Validation",
+    summary: "Checking that services and data are right underneath the UI: REST payloads, authentication flows, integrations and database consistency.",
+    tags: ["Postman", "REST API", "SQL", "Auth flows"],
+    details: ["Validated request and response payloads, HTTP status codes and authentication flows in Postman.", "Tested third-party system integrations end to end.", "Wrote SQL queries for backend validation and UI-to-database consistency checks.", "Covered positive, negative and boundary scenarios."],
     icon: Network,
   },
   {
-    id: "mobile", number: "03", category: "Mobile QA", title: "Cross-device Mobile Testing",
-    summary: "Practical mobile quality checks across iOS, Android, tablets and simulators.",
-    tags: ["iOS", "Android", "iPad", "Responsive UI"],
-    details: ["Checked core user journeys across supported devices and screen sizes.", "Validated layouts, navigation, input behaviour and device-specific interactions.", "Covered functional, regression and exploratory scenarios.", "Documented reproducible defects with clear evidence and expected results."],
-    bug: {
-      issue: "TODO: e.g. the checkout button was hidden behind the keyboard on smaller iPhones.",
-      found: "TODO: e.g. exploratory testing on an iPhone SE simulator.",
-      outcome: "TODO: e.g. layout fixed before release; no user complaints on small screens.",
-    },
+    id: "cross", number: "04", category: "Cross-platform", title: "Cross-browser and Mobile Regression",
+    summary: "Making sure core journeys work for every user, on every browser and device the product supports.",
+    tags: ["BrowserStack", "Chrome", "Firefox", "Edge", "Mobile"],
+    details: ["Ran cross-browser and cross-platform regression across Chrome, Firefox and Edge on BrowserStack.", "Tested mobile app journeys, layouts and device-specific behaviour.", "Covered functional, regression, smoke, sanity and exploratory testing.", "Logged reproducible defects with clear evidence and expected results."],
     icon: MonitorSmartphone,
-  },
-  {
-    id: "data", number: "04", category: "Data & Quality", title: "Database and Workflow Validation",
-    summary: "Data-focused testing to verify that application workflows produce accurate and consistent results.",
-    tags: ["SQL", "Jira", "Workflow QA", "Regression"],
-    details: ["Used SQL queries to validate records and investigate data mismatches.", "Checked end-to-end workflows across UI and database layers.", "Translated requirements and acceptance criteria into focused test scenarios.", "Tracked defects and verification status through Jira-based workflows."],
-    bug: {
-      issue: "TODO: e.g. totals on screen did not match the records saved in the database.",
-      found: "TODO: e.g. compared UI values against SQL query results after each workflow step.",
-      outcome: "TODO: e.g. a rounding bug was fixed in the calculation service.",
-    },
-    icon: Database,
   },
 ];
 
 // Add one object per job, newest first. The first one is marked CURRENT.
 const experience = [
-  { period: "Aug 2022 — Present", role: "QA Automation Engineer", company: "TODO: Company name", points: ["Build and maintain Playwright automation using JavaScript and a Page Object Model approach.", "Combine automation with functional, regression, smoke, API, SQL and mobile testing.", "Collaborate through Jira and Azure DevOps, with source control and CI/CD workflows.", "Investigate defects, validate fixes and communicate clear testing status to stakeholders."] },
+  { period: "2022 — Present", role: "Senior QA Automation Engineer", company: "Intelegencia Pvt Ltd", points: [
+    "Built the team's first Playwright framework from scratch (JavaScript, POM, data-driven) and automated 30+ critical workflows, cutting manual regression by 40%.",
+    "Integrated automation with Jenkins and GitHub Actions for continuous test runs.",
+    "Raised suite stability to a 95%+ pass rate by fixing flaky tests with Trace Viewer, structured retries and optimised waits.",
+    "Led AI-assisted QA: 30% faster authoring with GitHub Copilot, 25% more coverage and 40% less debugging time with ChatGPT and Claude AI.",
+    "Tested REST APIs in Postman, validated data with SQL, and ran cross-browser regression on BrowserStack.",
+    "Worked in Agile/Scrum teams on sprint planning, backlog grooming and defect triage; mentored junior QA engineers.",
+  ] },
+];
+
+const education = [
+  { degree: "MBA", school: "AKTU, Lucknow", years: "2018 — 2020" },
+  { degree: "BCA", school: "CCS University, Meerut", years: "2014 — 2017" },
 ];
 
 function SectionHeading({ eyebrow, title, description }) {
@@ -253,7 +263,7 @@ export default function Home() {
           <p className="hero-kicker">Hello, I'm</p>
           <h1>Bhavya<br /><span>Malik<span className="accent">.</span></span></h1>
           <h2>{profile.role}</h2>
-          <p className="hero-description">I help teams ship with confidence through thoughtful test strategy, reliable automation and a sharp eye for product quality.</p>
+          <p className="hero-description">I build Playwright automation that teams can trust, and use AI tools to write tests faster, find edge cases earlier and ship with confidence.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
             {profile.resume && <a className="button button-ghost" href={profile.resume} download>Download resume <Download size={16} /></a>}
@@ -268,7 +278,7 @@ export default function Home() {
           <div className="art-glow" />
           <TestRunner />
           <div className="floating-chip chip-playwright"><span className="chip-icon"><Zap size={16} /></span><span><b>Playwright</b><small>Automation</small></span></div>
-          <div className="floating-chip chip-quality"><ShieldCheck size={18} /><span><b>Quality first</b><small>Every release</small></span></div>
+          <div className="floating-chip chip-quality"><Sparkles size={18} /><span><b>AI-enabled QA</b><small>Copilot · Claude</small></span></div>
         </div>
         <a href="#about" className="scroll-cue"><span className="scroll-line" /> SCROLL TO EXPLORE <ArrowDown size={14} /></a>
       </section>
@@ -276,13 +286,13 @@ export default function Home() {
       <section className="about-section section-wrap" id="about">
         <SectionHeading eyebrow="01 / ABOUT ME" title={"Quality is not a phase.\nIt's the mindset."} description="A little about how I approach software quality." />
         <div className="about-grid">
-          <div className="about-main"><p className="about-lead">I'm a QA Automation Engineer focused on building dependable test coverage for real-world applications.</p><p>My work combines Playwright and JavaScript automation with hands-on functional, API, database and mobile testing. I enjoy understanding how a product works end to end, finding risks early and creating maintainable checks that help teams release with confidence.</p><p>I'm interested in collaborating with international product teams where quality engineering, clear communication and continuous improvement matter.</p></div>
-          <div className="stats-grid"><div className="stat-card"><strong>4<span>+</span></strong><small>Years in software testing</small></div><div className="stat-card"><strong>01</strong><small>Core automation stack: Playwright</small></div><div className="stat-card"><strong>360<span>°</span></strong><small>Quality mindset across the lifecycle</small></div><div className="stat-card"><strong>∞</strong><small>Curiosity to keep improving</small></div></div>
+          <div className="about-main"><p className="about-lead">I&apos;m a Senior QA Automation Engineer and SDET with 4+ years of focused automation experience.</p><p>I specialise in Playwright with JavaScript. I built my team&apos;s first automation framework from scratch, using the Page Object Model and data-driven tests, and connected it to CI/CD so every change is checked. I pair automation with API, database, cross-browser and mobile testing to cover risk end to end.</p><p>I&apos;m also an early adopter of AI in testing: GitHub Copilot for test code, and ChatGPT and Claude AI for scenarios, test data and root-cause analysis. I&apos;ve tested e-learning, HRMS, US health insurance, travel and e-commerce products, and I&apos;m keen to join international product teams that care about quality.</p></div>
+          <div className="stats-grid">{results.map((r) => <div className="stat-card" key={r.label}><strong>{r.value}<span>{r.suffix}</span></strong><small>{r.label}</small></div>)}</div>
         </div>
       </section>
 
       <section className="skills-section section-wrap" id="skills">
-        <SectionHeading eyebrow="02 / TOOLKIT" title="Tools I work with." description="A practical mix of automation, testing and delivery tools." />
+        <SectionHeading eyebrow="02 / TOOLKIT" title="Tools I work with." description="Automation, AI-assisted testing, APIs, data and delivery, plus the domains I have tested." />
         <div className="skills-grid">{skills.map((group, index) => <article className="skill-card" key={group.title}><div className="skill-card-top"><span>0{index + 1}</span><ArrowUpRight size={17} /></div><h3>{group.title}</h3><div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div></article>)}</div>
         <div className="tool-section">
           <span className="toolbelt-label">CORE STACK · HOW OFTEN I USE IT</span>
@@ -299,14 +309,14 @@ export default function Home() {
       </section>
 
       <section className="projects-section section-wrap" id="projects">
-        <SectionHeading eyebrow="03 / SELECTED WORK" title="Quality, in practice." description="Representative case studies based on my testing experience. Examples are generalized and contain no confidential client information." />
+        <SectionHeading eyebrow="03 / SELECTED WORK" title="Quality, in practice." description="Work from my current role, described without confidential client details." />
         <div className="project-toolbar"><p><span className="live-dot" /> {count} CASE STUDIES</p><div className="filters">{filters.map((filter) => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => { setActiveFilter(filter); setSelectedIndex(null); }}>{filter}</button>)}</div></div>
         <div className="projects-grid">{filteredProjects.map((project, index) => { const Icon = project.icon; return <article className="project-card" key={project.id}><div className="project-card-head"><span>{project.number} / CASE STUDY</span><span className="project-icon"><Icon size={20} /></span></div><div className="project-card-body"><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="project-open" onClick={() => setSelectedIndex(index)}>Explore case study <ArrowUpRight size={16} /></button></article>; })}</div>
       </section>
 
       <section className="experience-section section-wrap" id="experience">
         <SectionHeading eyebrow="04 / EXPERIENCE" title="Building quality into delivery." description="A snapshot of my professional QA experience and responsibilities." />
-        <div className="experience-layout"><div className="experience-intro"><span className="experience-icon"><BriefcaseBusiness size={22} /></span><p>Hands-on testing experience across web applications and business workflows, with a focus on automation and practical risk coverage.</p><span className="experience-note">PROFESSIONAL EXPERIENCE</span></div><div className="timeline">{experience.map((item, index) => <article className="timeline-item" key={item.period + item.role}><div className="timeline-marker" /><div className="timeline-top"><span>{item.period}</span>{index === 0 && <span className="current-pill">CURRENT</span>}</div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul></article>)}</div></div>
+        <div className="experience-layout"><div className="experience-intro"><span className="experience-icon"><BriefcaseBusiness size={22} /></span><p>Automation-first QA across e-learning, HRMS, US health insurance, travel and e-commerce products, working in Agile/Scrum teams.</p><span className="experience-note">EDUCATION</span><ul className="education-list">{education.map((e) => <li key={e.degree}><GraduationCap size={15} /><span><b>{e.degree}</b><small>{e.school} · {e.years}</small></span></li>)}</ul></div><div className="timeline">{experience.map((item, index) => <article className="timeline-item" key={item.period + item.role}><div className="timeline-marker" /><div className="timeline-top"><span>{item.period}</span>{index === 0 && <span className="current-pill">CURRENT</span>}</div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul></article>)}</div></div>
       </section>
 
       <section className="approach-section section-wrap">
