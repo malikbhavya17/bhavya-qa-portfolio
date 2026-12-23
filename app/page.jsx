@@ -17,10 +17,10 @@ const profile = {
   initials: "BM",
   role: "QA Automation Engineer",
   location: "Delhi NCR, India · Open to international remote opportunities",
-  email: "YOUR_EMAIL@example.com", // TODO: your professional email
-  phone: "", // TODO (optional): e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
-  linkedin: "https://www.linkedin.com/in/YOUR-LINKEDIN", // TODO: your LinkedIn URL
-  github: "https://github.com/YOUR-GITHUB", // TODO: your GitHub URL
+  email: "malikbhavya17@gmail.com",
+  phone: "", // Optional: e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
+  linkedin: "https://www.linkedin.com/in/bhavyamalik57",
+  github: "https://github.com/malikbhavya17",
   resume: "/resume.pdf", // TODO: put your CV at public/resume.pdf
   experience: "4+ years",
 };
