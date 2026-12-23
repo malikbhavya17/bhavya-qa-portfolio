@@ -75,41 +75,100 @@ const tools = [
 // { issue: "...", found: "...", outcome: "..." }. Add one to any project below.
 const projects = [
   {
-    id: "framework", number: "01", category: "Automation", title: "Playwright Framework from Scratch",
-    summary: "The QA team's first automation framework: Playwright and JavaScript with page objects, reusable components and data-driven tests, for e-learning web apps serving US clients.",
-    tags: ["Playwright", "JavaScript", "POM", "Jenkins", "GitHub Actions"],
-    architecture: ["Test specs", "Page objects", "Reusable utilities", "Test data & config", "Reports / traces"],
-    details: ["Designed the framework from scratch with the Page Object Model, reusable components and data-driven tests.", "Created reusable test coverage for critical end-to-end workflows based on business requirements.", "Organised tests for maintainability and repeatable regression execution.", "Integrated the suites with Jenkins and GitHub Actions for continuous runs in staging and production-like environments."],
-    bug: {
-      issue: "Some regression tests failed intermittently in CI, so the team could no longer trust a red build.",
-      found: "Stepped through the failing runs in Playwright Trace Viewer to find the timing and waiting problems behind each flaky test.",
-      outcome: "Improved test reliability by replacing weak waits with condition-based waits and reviewing retry behaviour.",
-    },
+    id: "health-insurance", number: "01", category: "Automation", title: "US Health Insurance – Enterprise Platform",
+    summary: "An enterprise US health insurance platform where I developed a Playwright automation framework from scratch, built a 500+ test-case suite and contributed to sprint delivery and QA coordination.",
+    tags: ["Playwright", "JavaScript", ".NET", "AWS", "MySQL", "Jenkins", "Jira", "Scrum"],
+    architecture: ["Playwright framework", "Page objects", "Reusable utilities", "Test data", "500+ test cases"],
+    details: [
+      "Developed a Playwright automation framework from scratch using JavaScript.",
+      "Built and maintained an automation suite containing more than 500 test cases, with further coverage planned.",
+      "Tested end-to-end product functionality, including product and competitor management workflows.",
+      "Contributed to new product features and developments from initial implementation through QA validation.",
+      "Coordinated sprint activities by creating and managing sprints, epics and Jira tickets, tracking progress and following up on completion.",
+      "Worked with the client and internal teams to communicate QA status, clarify requirements and support delivery."
+    ],
     icon: Code2,
   },
   {
-    id: "ai", number: "02", category: "AI in QA", title: "AI-Assisted Test Engineering",
-    summary: "Using GitHub Copilot, ChatGPT and Claude AI to write tests faster, find more edge cases and debug failures sooner.",
-    tags: ["GitHub Copilot", "ChatGPT", "Claude AI", "Prompt engineering"],
-    details: ["Use GitHub Copilot to assist with test code and repetitive automation tasks.", "Use ChatGPT and Claude AI to brainstorm scenarios, test data and edge cases.", "Review AI-generated suggestions against requirements and existing framework conventions before adopting them.", "Use AI assistance to help interpret logs and investigate failures; validate findings independently."],
-    icon: Sparkles,
+    id: "cpa-elearning", number: "02", category: "Automation", title: "US CPA E-Learning Platform",
+    summary: "A US-focused e-learning platform for Certified Public Accountants. Combined hands-on manual testing, API and database validation, Playwright automation across 5+ websites, and QA team leadership.",
+    tags: ["Playwright", "JavaScript", "WordPress", "Postman", "PHPMyAdmin", "Azure DevOps", "Jira"],
+    details: [
+      "Led a team of 3 QA engineers and coordinated manual and automation testing activities.",
+      "Performed functional and non-functional testing of the platform, including complete user journeys from registration through course selection and purchase.",
+      "Built and executed Playwright automation for complete end-to-end user journeys, purchase workflows and UI functionality across 5+ websites for the same client.",
+      "Performed API testing using Postman and validated database records to confirm that API requests saved the expected data.",
+      "Conducted mobile testing using device simulators.",
+      "Delivered functionality demonstrations to the client and provided bi-weekly status updates covering QA progress and issues.",
+      "Worked with the client and development team to clarify requirements, track defects and verify fixes."
+    ],
+    icon: GraduationCap,
   },
   {
-    id: "api", number: "03", category: "API & Data", title: "API and Database Validation",
-    summary: "Checking that services and data are right underneath the UI: REST payloads, authentication flows, integrations and database consistency.",
-    tags: ["Postman", "REST API", "SQL", "Auth flows"],
-    details: ["Validated request and response payloads, HTTP status codes and authentication flows in Postman.", "Tested third-party system integrations end to end.", "Wrote SQL queries for backend validation and UI-to-database consistency checks.", "Covered positive, negative and boundary scenarios."],
-    icon: Network,
+    id: "hrms", number: "03", category: "Manual QA", title: "Human Resource Management System (HRMS)",
+    summary: "Manual testing of an HRMS platform covering core employee and administrator workflows, role-based access and permissions.",
+    tags: ["Laravel", "PHP", "Jira", "Manual Testing", "Regression", "Role-based Access"],
+    details: [
+      "Tested recruitment, onboarding, payroll, leave management, punch-in/punch-out and timesheet workflows.",
+      "Validated end-to-end activities across employee, manager and administrator areas.",
+      "Tested admin portal functionality, user registration and role-based access controls.",
+      "Verified permission settings and access restrictions for different user roles.",
+      "Performed functional and regression testing and tracked defects in Jira."
+    ],
+    icon: BriefcaseBusiness,
   },
   {
-    id: "cross", number: "04", category: "Cross-platform", title: "Cross-browser and Mobile Regression",
-    summary: "Making sure core journeys work for every user, on every browser and device the product supports.",
-    tags: ["BrowserStack", "Chrome", "Firefox", "Edge", "Mobile"],
-    details: ["Ran cross-browser and cross-platform regression across Chrome, Firefox and Edge on BrowserStack.", "Tested mobile app journeys, layouts and device-specific behaviour.", "Covered functional, regression, smoke, sanity and exploratory testing.", "Logged reproducible defects with clear evidence and expected results."],
-    icon: MonitorSmartphone,
+    id: "gov-training", number: "04", category: "Manual QA", title: "Government Training Management System",
+    summary: "A PHP and Moodle-based training management system delivered for a government project, covering the application lifecycle through deployment and user enablement.",
+    tags: ["PHP", "Moodle", "Manual Testing", "Functional Testing", "Non-functional Testing", "iOS", "Android", "Government server deployment"],
+    details: [
+      "Handled QA activities across the project lifecycle, from initial testing through delivery.",
+      "Performed end-to-end functional and non-functional testing of the training application.",
+      "Tested the mobile application on iOS and Android.",
+      "Conducted more than 10 live training sessions for government school teachers.",
+      "Delivered 15 application demonstrations to senior government officials.",
+      "Supported deployment of the application to a government data-centre server."
+    ],
+    icon: ShieldCheck,
   },
   {
-    id: "portfolio", number: "05", category: "Automation", title: "This Portfolio, Tested End to End",
+    id: "university-elearning", number: "05", category: "Manual QA", title: "University Course E-Learning Platform",
+    summary: "A professional e-learning platform offering courses from different universities, with coverage across course content, learner journeys and supported browsers and mobile devices.",
+    tags: ["Manual Testing", "Jira", "TestRail", "Ghost Inspector", "Cross-browser", "iOS", "Android"],
+    details: [
+      "Tested course content, learning materials and key platform functionality.",
+      "Executed end-to-end learner journeys and regression testing across releases.",
+      "Created and managed test cases in TestRail and logged, tracked and retested defects in Jira.",
+      "Used Ghost Inspector to execute automated scenarios; this work was tool-based execution rather than building a separate automation framework.",
+      "Performed cross-browser testing on Chrome, Firefox and Safari, plus mobile testing on iOS and Android."
+    ],
+    icon: GraduationCap,
+  },
+  {
+    id: "powerbi", number: "06", category: "Manual QA", title: "Power BI Dashboard Testing",
+    summary: "Manual QA for a Power BI dashboard project, focusing on dashboard behaviour, data accuracy and validation against requirements.",
+    tags: ["Power BI", "Jira", "Manual Testing", "Dashboard Testing", "Data Validation"],
+    details: [
+      "Tested Power BI dashboards and verified the accuracy and integrity of displayed data.",
+      "Checked data corrections and validated dashboard outputs against expected results.",
+      "Reviewed requirements captured in Jira tickets and tested the related functionality.",
+      "Shared testing updates and findings with the client."
+    ],
+    icon: Database,
+  },
+  {
+    id: "travel-platform", number: "07", category: "Manual QA", title: "Travel Booking Platform",
+    summary: "A multi-service travel platform covering bus, hotel, restaurant and holiday-package bookings, with testing focused on complete customer journeys.",
+    tags: ["Travel Domain", "Manual Testing", "End-to-end Testing", "Booking Workflows", "Regression"],
+    details: [
+      "Tested complete customer journeys from user registration through booking and successful purchase.",
+      "Covered booking workflows for buses, hotels, restaurants and holiday packages.",
+      "Validated key user-facing steps and the end-to-end booking experience."
+    ],
+    icon: Globe,
+  },
+  {
+    id: "portfolio", number: "08", category: "Automation", title: "This Portfolio, Tested End to End",
     summary: "A personal portfolio project demonstrating a modern Next.js interface and a place to showcase QA automation work.",
     tags: ["Playwright", "POM", "GitHub Actions", "Vercel", "Next.js"],
     details: ["Built with Next.js and React components.", "Includes responsive navigation, project filters, interactive case-study dialogs and contact actions.", "Hosted on Vercel with source code maintained in GitHub.", "The portfolio can be extended with public demo repositories and verified automation examples."],
@@ -325,9 +384,9 @@ export default function Home() {
       </section>
 
       <section className="projects-section section-wrap" id="projects">
-        <SectionHeading eyebrow="03 / SELECTED WORK" title="Quality, in practice." description="Work from my current role, described without confidential client details." />
-        <div className="project-toolbar"><p><span className="live-dot" /> {count} CASE STUDIES</p><div className="filters">{filters.map((filter) => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => { setActiveFilter(filter); setSelectedIndex(null); }}>{filter}</button>)}</div></div>
-        <div className="projects-grid">{filteredProjects.map((project, index) => { const Icon = project.icon; return <article className="project-card" key={project.id}><div className="project-card-head"><span>{project.number} / CASE STUDY</span><span className="project-icon"><Icon size={20} /></span></div><div className="project-card-body"><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="project-open" onClick={() => setSelectedIndex(index)}>Explore case study <ArrowUpRight size={16} /></button></article>; })}</div>
+        <SectionHeading eyebrow="03 / PROJECTS" title="Quality, in practice." description="Real projects from my QA career. Client names and confidential details are left out." />
+        <div className="project-toolbar"><p><span className="live-dot" /> {filteredProjects.length} PROJECTS</p><div className="filters">{filters.map((filter) => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => { setActiveFilter(filter); setSelectedIndex(null); }}>{filter}</button>)}</div></div>
+        <div className="projects-grid">{filteredProjects.map((project, index) => { const Icon = project.icon; return <article className="project-card" key={project.id}><div className="project-card-head"><span>{project.number} / PROJECT</span><span className="project-icon"><Icon size={20} /></span></div><div className="project-card-body"><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="project-open" onClick={() => setSelectedIndex(index)}>View project details <ArrowUpRight size={16} /></button></article>; })}</div>
       </section>
 
       <section className="experience-section section-wrap" id="experience">
@@ -365,7 +424,7 @@ export default function Home() {
       {selectedProject && (
         <div className="modal-backdrop" role="presentation" onClick={closeModal}>
           <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}>
-            <button className="modal-close" aria-label="Close case study" onClick={closeModal}><X /></button>
+            <button className="modal-close" aria-label="Close project details" onClick={closeModal}><X /></button>
             <span className="eyebrow">{selectedProject.number} / {selectedProject.category}</span>
             <h2 id="modal-title">{selectedProject.title}</h2>
             <p className="modal-summary">{selectedProject.summary}</p>
@@ -402,7 +461,7 @@ export default function Home() {
                 <button onClick={() => step(1)}>Next <ArrowRight size={14} /></button>
               </div>
             )}
-            <p className="modal-footnote">Representative case study. Details are generalized for portfolio use.</p>
+            <p className="modal-footnote">Real project from my career. Client names and confidential details are omitted.</p>
           </div>
         </div>
       )}

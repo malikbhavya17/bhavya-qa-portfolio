@@ -69,15 +69,20 @@ test.describe("Navigation", () => {
   }
 });
 
-test.describe("Case studies", () => {
-  test("filters narrow the list and 'All' restores it", async () => {
+test.describe("Projects", () => {
+  test("each filter shows only its own projects and 'All' restores the list", async () => {
     await portfolio.goto();
     const total = await portfolio.projectCards.count();
     expect(total).toBeGreaterThan(1);
 
-    await portfolio.filterBy("AI in QA");
-    await expect(portfolio.projectCards).toHaveCount(1);
-    await expect(portfolio.caseStudyCount).toContainText("1 CASE STUDIES");
+    for (const category of ["Automation", "Manual QA"]) {
+      await portfolio.filterBy(category);
+      const shown = await portfolio.projectCards.count();
+      expect(shown).toBeGreaterThan(0);
+      expect(shown).toBeLessThan(total);
+      await expect(portfolio.projectCount).toContainText(`${shown} PROJECTS`);
+      for (const label of await portfolio.projectCards.locator(".project-category").allInnerTexts()) expect(label).toBe(category);
+    }
 
     await portfolio.filterBy("All");
     await expect(portfolio.projectCards).toHaveCount(total);
@@ -88,7 +93,7 @@ test.describe("Case studies", () => {
     const total = await portfolio.projectCards.count();
     const firstTitle = await portfolio.projectCards.first().locator("h3").innerText();
 
-    await portfolio.openCaseStudy(0);
+    await portfolio.openProject(0);
     await expect(portfolio.modalTitle).toHaveText(firstTitle);
     await expect(portfolio.modalPosition).toHaveText(`1 / ${total}`);
 
@@ -106,11 +111,17 @@ test.describe("Case studies", () => {
     await expect(portfolio.modal).toBeHidden();
   });
 
-  test("the framework case study tells a real bug story", async () => {
+  test("the health insurance project shows its framework structure", async () => {
     await portfolio.goto();
-    await portfolio.openCaseStudy(0);
-    await expect(portfolio.modal.getByRole("heading", { name: "A tricky bug I caught" })).toBeVisible();
-    await expect(portfolio.modal).not.toContainText("TODO");
+    await portfolio.openProjectByTitle("US Health Insurance");
+    await expect(portfolio.modal.getByRole("heading", { name: "Framework structure" })).toBeVisible();
+    await expect(portfolio.modal.locator(".architecture-step")).toHaveCount(5);
+  });
+
+  test("no project shows placeholder text or client names", async () => {
+    await portfolio.goto();
+    const text = await portfolio.page.locator("#projects").innerText();
+    expect(text).not.toMatch(/TODO|YOUR_|P3Tech|Execonline|TTMS|I-Pipeline|Canopy|Delhi Government|NIC/);
   });
 });
 
@@ -133,12 +144,12 @@ test.describe("Contact and resume", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
   });
 
-  test("footer and case study link to this site's source code", async ({ page }) => {
+  test("footer and portfolio project link to this site's source code", async ({ page }) => {
     const repo = /^https:\/\/github\.com\/malikbhavya17\/bhavya-qa-portfolio$/;
     await portfolio.goto();
     await expect(page.locator(".site-footer").getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", repo);
 
-    await portfolio.openCaseStudy(await portfolio.projectCards.count() - 1);
+    await portfolio.openProjectByTitle("This Portfolio");
     await expect(portfolio.modalTitle).toHaveText(/This Portfolio/);
     await expect(portfolio.modal.getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", repo);
   });

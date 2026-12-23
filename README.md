@@ -26,8 +26,8 @@ The suite lives in [`tests/`](tests) and follows the **Page Object Model**: sele
 | Hero test runner | The animated checks finish on "ALL CHECKS PASSED · 5/5" |
 | Layout regression | Floating badges never cover the runner's status or Re-run button (a real bug this suite caught) |
 | Navigation | Each nav link (including Availability) scrolls its section into view and updates the URL |
-| Case studies | Filters narrow and restore the list; the pop-up pages with Next/Previous and arrow keys and closes with Esc; no placeholder text |
-| Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard; footer and case study link to this repository |
+| Projects | Each filter shows only its own projects; the pop-up pages with Next/Previous and arrow keys and closes with Esc; framework diagram renders; no placeholder text or client names |
+| Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard; the footer and the portfolio project link to this repository |
 | Resume | The download is served as a PDF |
 | Mobile (Pixel 7) | The menu opens, navigates and closes; nothing overflows the screen |
 
@@ -38,7 +38,7 @@ The suite lives in [`tests/`](tests) and follows the **Page Object Model**: sele
 - **Animated test-runner hero** with experience at a glance
 - **Core strengths**: Page Object Model framework design, REST API testing, SQL validation and CI/CD
 - **Skills and tools**, including AI-assisted QA, with how often I use each tool
-- **Case studies** with filters, a framework-structure diagram and a "tricky bug I caught" story
+- **Seven real projects from my career** (client names omitted) across health insurance, e-learning, HRMS, government, analytics and travel, plus this portfolio itself, with filters and a framework-structure diagram
 - **Experience and education**, plus availability for international remote work
 - **Contact cards** with one-click copy and a resume download
 
