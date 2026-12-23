@@ -4,11 +4,9 @@ A responsive, dark-themed portfolio built with Next.js App Router and React. Inc
 
 ## Before publishing — personalize these details
 
-Open `app/page.jsx` and update the `profile` object near the top:
+The `profile` object near the top of `app/page.jsx` holds your contact details:
 
-- `email`: replace `YOUR_EMAIL@example.com` with your professional email.
-- `linkedin`: replace the placeholder with your LinkedIn profile URL.
-- `github`: replace the placeholder with your GitHub profile URL.
+- `email`, `linkedin`, `github`: your contact links (already filled in).
 
 Also review the experience period and all portfolio statements for accuracy. The case studies are generalized examples, not claims about publicly released client projects. Add a resume PDF under `public/` and a download link if you want to make your CV available publicly.
 
