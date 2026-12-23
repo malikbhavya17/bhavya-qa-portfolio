@@ -3,3 +3,69 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;min-height:620px}.hero h1{font-size:76px}.hero-art{transform:scale(.88);margin-left:-20px}.about-grid{gap:40px}.skills-grid{grid-template-columns:repeat(2,1fr)}.experience-layout{gap:45px}.approach-panel{gap:35px;padding:42px}.toolbelt{align-items:flex-start;flex-direction:column;gap:16px}.toolbelt-items{width:100%}}
 @media(max-width:650px){.section-wrap,.site-header,.site-footer{width:calc(100% - 40px)}.site-header{height:70px}.menu-toggle{display:block;padding:7px}.menu-toggle svg{width:21px}.nav-links{display:none;position:absolute;top:69px;left:-20px;right:-20px;background:#101619;border-bottom:1px solid #344039;padding:20px;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links>a{padding:12px 5px;border-bottom:1px solid #222d31}.nav-links .nav-contact{margin-top:12px;justify-content:center;border:1px solid #455b36}.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:70px;padding-bottom:90px;min-height:auto}.hero h1{font-size:76px;letter-spacing:-5px}.hero h2{font-size:17px}.hero-description{font-size:13px}.hero-meta{font-size:10px;line-height:1.7}.hero-art{height:360px;width:100%;transform:scale(.86);margin:-5px 0 -15px}.orbit-one{width:370px;height:250px}.orbit-two{width:330px;height:350px}.orbit-three{width:400px}.code-window{width:360px}.code-lines{font-size:9px;padding:18px 12px}.chip-playwright{right:-5px;top:25px}.chip-quality{left:-4px;bottom:45px}.scroll-cue{bottom:25px}.hero-index{bottom:25px}.about-section,.skills-section,.projects-section,.experience-section{padding-top:78px;padding-bottom:75px}.section-heading{margin-bottom:32px}.section-heading h2{font-size:37px}.about-grid{grid-template-columns:1fr;gap:24px}.about-main .about-lead{font-size:19px}.stats-grid{gap:8px}.stat-card{min-height:110px;padding:16px}.stat-card strong{font-size:29px}.skills-grid{grid-template-columns:1fr 1fr;gap:8px}.skill-card{padding:16px 13px;min-height:205px}.skill-card h3{font-size:14px}.skill-tags span{font-size:8px;padding:4px 5px}.toolbelt-items{display:grid;grid-template-columns:1fr 1fr;gap:15px}.project-toolbar{align-items:flex-start;flex-direction:column;gap:10px}.filters{gap:5px}.filter{font-size:9px;padding:6px 8px}.projects-grid{grid-template-columns:1fr}.project-card{min-height:285px;padding-inline:18px}.experience-layout{grid-template-columns:1fr;gap:30px}.experience-intro{padding:18px}.timeline{padding-left:24px}.timeline-marker{left:-29px}.approach-section{padding-bottom:75px}.approach-panel{grid-template-columns:1fr;padding:29px 22px;gap:20px}.approach-panel h2{font-size:36px}.contact-section{padding-top:65px;padding-bottom:70px}.contact-section h2{font-size:43px;letter-spacing:-2px}.contact-email{font-size:15px}.contact-links{gap:14px;flex-wrap:wrap}.contact-links a{font-size:10px}.site-footer{gap:10px;flex-wrap:wrap;padding:18px 0}.site-footer>span{order:3;width:100%;text-align:center}.project-modal{padding:30px 22px}.project-modal h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ── Hero stats ── */
+.hero-stats{display:flex;gap:34px;margin-top:34px}
+.hero-stat strong{display:block;font:700 30px/1 var(--display);letter-spacing:-1.5px;color:#f3f6f5}
+.hero-stat strong span{color:var(--accent)}
+.hero-stat small{display:block;margin-top:6px;color:#7f8a92;font:10px var(--mono);letter-spacing:.8px;text-transform:uppercase}
+.hero-stats+.hero-meta{margin-top:24px}
+
+/* ── Test runner card ── */
+.runner .window-top small{margin-left:10px;margin-right:auto}
+.runner-rerun{display:inline-flex;align-items:center;gap:5px;background:#1a2517;border:1px solid #3b4c30;color:var(--accent);border-radius:4px;padding:3px 8px;font:9px var(--mono);cursor:pointer}
+.runner-rerun:disabled{opacity:.35;cursor:default}
+.runner-list{list-style:none;margin:0;padding:14px 18px}
+.runner-row{display:flex;align-items:center;gap:11px;padding:7px 0;font:11px var(--mono);color:#5f6c72;transition:color .3s}
+.runner-row.running{color:#cbd3d3}
+.runner-row.passed{color:#cbd3d3}
+.runner-status{width:16px;height:16px;flex:none;border-radius:50%;border:1px solid #3a464c;display:grid;place-items:center}
+.runner-row.running .runner-status{border-color:#3a464c;border-top-color:var(--accent);animation:spin .7s linear infinite}
+.runner-row.passed .runner-status{background:var(--accent);border-color:var(--accent);color:#11180b}
+.runner-label{flex:1}
+.runner-tag{font-size:9px;color:#6f7d83;border:1px solid #2c363b;border-radius:3px;padding:1px 6px}
+.runner-row.passed .runner-tag{color:#b8d2a1;border-color:#3b4c30}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Tool cards with usage badges ── */
+.tool-section{margin-top:35px;padding-top:24px;border-top:1px solid #263037}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tool-card{display:flex;align-items:center;gap:13px;padding:15px 16px;background:#11171b;border:1px solid #263037;border-radius:7px;transition:.25s}
+.tool-card:hover{border-color:#566d41}
+.tool-card>div{flex:1;min-width:0}
+.tool-card b{display:block;font:600 13px var(--display)}
+.tool-card small{display:block;color:#859198;font-size:11px;line-height:1.5}
+.tool-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;background:#1d2a1b;color:var(--accent);border:1px solid #35482d;border-radius:6px}
+.tool-badge{flex:none;font:9px var(--mono);letter-spacing:.6px;border-radius:20px;padding:3px 9px;border:1px solid}
+.tool-badge.daily{color:var(--accent);border-color:#3b4c30;background:#141c12}
+.tool-badge.regular{color:#8cc9ef;border-color:#2c4352;background:#111a20}
+.tool-badge.learning{color:#d9a77e;border-color:#4d3a2a;background:#1c1610}
+
+/* ── Case study: bug story + prev/next ── */
+.bug-story{display:grid;gap:8px}
+.bug-story>div{border:1px solid #2b363b;border-left:2px solid var(--accent);border-radius:5px;padding:10px 14px;background:#0f1517}
+.bug-story span{font:9px var(--mono);letter-spacing:1px;color:var(--accent)}
+.bug-story p{margin:3px 0 0;color:#a0adae;font-size:12px;line-height:1.7}
+.modal-nav{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.modal-nav button{display:inline-flex;align-items:center;gap:7px;background:#1a2229;border:1px solid #354148;color:#dce5e3;border-radius:5px;padding:7px 12px;font:10px var(--mono);cursor:pointer}
+.modal-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.modal-nav small{color:#748187;font:10px var(--mono)}
+
+/* ── Contact cards ── */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:38px;text-align:left}
+.contact-card{display:flex;flex-direction:column;padding:20px;background:linear-gradient(145deg,#141b1f,#101518);border:1px solid #283238;border-radius:7px;transition:.25s}
+.contact-card:hover{border-color:#566d41;transform:translateY(-3px)}
+.contact-card-icon{width:36px;height:36px;display:grid;place-items:center;background:#1d2a1b;color:var(--accent);border:1px solid #35482d;border-radius:7px}
+.contact-card-label{margin-top:16px;font:10px var(--mono);letter-spacing:1px;color:#77858a;text-transform:uppercase}
+.contact-card-value{margin:3px 0 16px;font:500 13px var(--sans);color:#e3e9eb;word-break:break-all}
+.contact-card-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #293238;padding-top:12px}
+.contact-card-actions a{display:inline-flex;align-items:center;gap:6px;color:#b9c5c5;font:11px var(--mono)}
+.contact-card-actions a:hover{color:var(--accent)}
+.contact-card-actions a svg{color:var(--accent)}
+.copy-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid #303a40;color:#94a0a5;border-radius:4px;padding:4px 8px;font:10px var(--mono);cursor:pointer}
+.copy-btn:hover{border-color:#617b48;color:var(--accent)}
+.copy-btn.copied{background:#1a2517;border-color:#617b48;color:var(--accent)}
+
+@media(max-width:900px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.hero-stats{gap:22px}.hero-stat strong{font-size:24px}.tool-grid{grid-template-columns:1fr}.runner-list{padding:10px 12px}.runner-row{font-size:10px}.contact-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.runner-row.running .runner-status{animation:none}}
