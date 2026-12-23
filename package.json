@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "playwright test",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -13,5 +15,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }
