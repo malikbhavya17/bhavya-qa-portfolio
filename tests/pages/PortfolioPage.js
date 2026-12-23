@@ -12,7 +12,7 @@ class PortfolioPage {
     this.testRunnerStatus = page.locator(".runner .test-status");
     this.filters = page.locator(".filters");
     this.projectCards = page.locator(".project-card");
-    this.caseStudyCount = page.locator(".project-toolbar > p");
+    this.projectCount = page.locator(".project-toolbar > p");
     this.modal = page.getByRole("dialog");
     this.modalTitle = this.modal.locator("#modal-title");
     this.modalPosition = this.modal.locator(".modal-nav small");
@@ -41,8 +41,15 @@ class PortfolioPage {
   }
 
   /** @param {number} index */
-  async openCaseStudy(index) {
-    await this.projectCards.nth(index).getByRole("button", { name: /explore case study/i }).click();
+  async openProject(index) {
+    await this.projectCards.nth(index).getByRole("button", { name: /view project details/i }).click();
+    await expect(this.modal).toBeVisible();
+  }
+
+  /** @param {string | RegExp} title */
+  async openProjectByTitle(title) {
+    await this.projectCards.filter({ has: this.page.locator("h3", { hasText: title }) })
+      .getByRole("button", { name: /view project details/i }).click();
     await expect(this.modal).toBeVisible();
   }
 
