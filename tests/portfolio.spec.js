@@ -14,7 +14,7 @@ test.describe("Page load", () => {
     await portfolio.goto();
     await expect(page).toHaveTitle(/Bhavya Malik/);
     await expect(portfolio.heroHeading).toContainText("Bhavya");
-    await expect(page.getByRole("heading", { level: 2, name: /Senior QA Automation Engineer/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: /QA Automation Engineer/ })).toBeVisible();
   });
 
   test("loads without JavaScript errors", async ({ page }) => {
@@ -29,7 +29,7 @@ test.describe("Page load", () => {
 
   test("every main section is present", async () => {
     await portfolio.goto();
-    for (const id of ["home", "about", "skills", "projects", "experience", "contact"]) {
+    for (const id of ["home", "about", "skills", "projects", "experience", "availability", "contact"]) {
       await expect(portfolio.section(id)).toBeAttached();
     }
   });
@@ -59,7 +59,7 @@ test.describe("Hero test runner", () => {
 });
 
 test.describe("Navigation", () => {
-  for (const [label, id] of [["About", "about"], ["Skills", "skills"], ["Projects", "projects"], ["Experience", "experience"]]) {
+  for (const [label, id] of [["About", "about"], ["Skills", "skills"], ["Projects", "projects"], ["Experience", "experience"], ["Availability", "availability"]]) {
     test(`"${label}" link scrolls to its section`, async ({ page }) => {
       await portfolio.goto();
       await portfolio.goToSection(label);

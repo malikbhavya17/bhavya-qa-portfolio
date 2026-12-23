@@ -5,7 +5,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Check, Code2, Copy, Database, Download, ExternalLink, Github,
   Linkedin, Mail, Menu, MonitorSmartphone, Network, Phone, RotateCcw, ShieldCheck,
-  Terminal, X, Zap, Sparkles, Bot, Globe, GraduationCap,
+  Terminal, X, Zap, Sparkles, Bot, Globe, GraduationCap, Workflow,
 } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────
@@ -14,30 +14,30 @@ import {
 const profile = {
   name: "Bhavya Malik",
   initials: "BM",
-  role: "Senior QA Automation Engineer · SDET",
+  role: "QA Automation Engineer · SDET",
   location: "Delhi NCR, India · Open to international remote opportunities",
   email: "malikbhavya17@gmail.com",
   phone: "", // Optional: e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
   linkedin: "https://www.linkedin.com/in/bhavyamalik57",
-  github: "https://github.com/malikbhavya17",
+  github: "https://github.com/malikbhavya17/bhavya-qa-portfolio",
   repo: "https://github.com/malikbhavya17/bhavya-qa-portfolio", // this site's source code
   resume: "/resume.pdf", // Your CV lives at public/resume.pdf; replace that file to update it.
-  experience: "4+ years",
+  experience: "4+ years in software testing · 2.5+ years in Playwright automation",
 };
 
 // Small numbers shown in the hero.
 const heroStats = [
-  { value: "4", suffix: "+", label: "Years in QA automation" },
-  { value: "30", suffix: "+", label: "Workflows automated" },
-  { value: "40", suffix: "%", label: "Less manual regression" },
+  { value: "4", suffix: "+", label: "Years in software testing" },
+  { value: "2.5", suffix: "+", label: "Years with Playwright" },
+  { value: "5", suffix: "", label: "Product domains tested" },
 ];
 
 // Results shown in the About section.
 const results = [
-  { value: "95", suffix: "%+", label: "Stable pass rate after fixing flaky tests" },
-  { value: "30", suffix: "%", label: "Faster test authoring with GitHub Copilot" },
-  { value: "25", suffix: "%", label: "More coverage from AI-driven scenario design" },
-  { value: "40", suffix: "%", label: "Less debugging time with LLM-assisted log analysis" },
+  { value: "POM", suffix: "", label: "Page Object Model framework design" },
+  { value: "API", suffix: "", label: "REST API testing with Postman" },
+  { value: "SQL", suffix: "", label: "Backend and database validation" },
+  { value: "CI/CD", suffix: "", label: "Automated test execution pipelines" },
 ];
 
 // The animated "test runner" card in the hero.
@@ -50,10 +50,10 @@ const runnerChecks = [
 ];
 
 const skills = [
-  { title: "AI-Enabled QA", items: ["GitHub Copilot", "ChatGPT / Claude AI", "AI test code generation", "AI test scenario design", "AI test data generation", "Prompt engineering for QA", "AI root-cause analysis"] },
+  { title: "AI-Assisted QA", items: ["GitHub Copilot", "ChatGPT", "Claude AI", "Test scenario brainstorming", "Test data assistance", "Log and failure analysis"] },
   { title: "Automation", items: ["Playwright (JavaScript)", "Page Object Model", "Data-driven testing", "Framework design", "Reusable component libraries", "Cross-browser automation"] },
   { title: "Testing", items: ["Functional", "Regression", "Smoke & sanity", "Integration", "UAT", "Exploratory", "Mobile app", "Cross-browser"] },
-  { title: "API & Data", items: ["REST API testing", "Postman", "Payload validation", "Authentication testing", "Performance testing", "SQL & database validation"] },
+  { title: "API & Data", items: ["REST API testing", "Postman", "Request / response validation", "Authentication testing", "SQL queries", "Database validation"] },
   { title: "CI/CD & Tools", items: ["Jenkins", "GitHub Actions", "Azure DevOps", "Git / GitHub", "BrowserStack", "Playwright Trace Viewer", "Jira", "Azure Boards"] },
   { title: "Domains", items: ["E-learning", "HRMS", "US health insurance", "Travel & booking", "E-commerce", "WordPress CMS", "Power BI / analytics"] },
 ];
@@ -67,8 +67,8 @@ const tools = [
   { name: "SQL", use: "Backend data and UI-to-DB checks", level: "Daily", icon: Database },
   { name: "ChatGPT & Claude AI", use: "Scenarios, test data and edge cases", level: "Regular", icon: Bot },
   { name: "Jenkins & GitHub Actions", use: "Running suites in CI/CD pipelines", level: "Regular", icon: Zap },
-  { name: "BrowserStack", use: "Chrome, Firefox and Edge regression", level: "Regular", icon: Globe },
-  { name: "Jira & Azure DevOps", use: "Defects, triage and sprint tracking", level: "Daily", icon: BriefcaseBusiness },
+  { name: "Azure DevOps", use: "Work items, pipelines and sprint tracking", level: "Regular", icon: Workflow },
+  { name: "Jira", use: "Defects, triage and sprint tracking", level: "Daily", icon: BriefcaseBusiness },
 ];
 
 // bug (optional): a real, anonymised bug story shown in the case-study pop-up as
@@ -78,11 +78,12 @@ const projects = [
     id: "framework", number: "01", category: "Automation", title: "Playwright Framework from Scratch",
     summary: "The QA team's first automation framework: Playwright and JavaScript with page objects, reusable components and data-driven tests, for e-learning web apps serving US clients.",
     tags: ["Playwright", "JavaScript", "POM", "Jenkins", "GitHub Actions"],
-    details: ["Designed the framework from scratch with the Page Object Model, reusable components and data-driven tests.", "Automated 30+ critical end-to-end workflows, including login, onboarding, training modules, reporting and leave management.", "Cut manual regression effort by 40% and shortened release cycles.", "Integrated the suites with Jenkins and GitHub Actions for continuous runs in staging and production-like environments."],
+    architecture: ["Test specs", "Page objects", "Reusable utilities", "Test data & config", "Reports / traces"],
+    details: ["Designed the framework from scratch with the Page Object Model, reusable components and data-driven tests.", "Created reusable test coverage for critical end-to-end workflows based on business requirements.", "Organised tests for maintainability and repeatable regression execution.", "Integrated the suites with Jenkins and GitHub Actions for continuous runs in staging and production-like environments."],
     bug: {
       issue: "Some regression tests failed intermittently in CI, so the team could no longer trust a red build.",
       found: "Stepped through the failing runs in Playwright Trace Viewer to find the timing and waiting problems behind each flaky test.",
-      outcome: "Replaced weak waits with optimised waits and added structured retries; the suite reached a 95%+ stable pass rate.",
+      outcome: "Improved test reliability by replacing weak waits with condition-based waits and reviewing retry behaviour.",
     },
     icon: Code2,
   },
@@ -90,7 +91,7 @@ const projects = [
     id: "ai", number: "02", category: "AI in QA", title: "AI-Assisted Test Engineering",
     summary: "Using GitHub Copilot, ChatGPT and Claude AI to write tests faster, find more edge cases and debug failures sooner.",
     tags: ["GitHub Copilot", "ChatGPT", "Claude AI", "Prompt engineering"],
-    details: ["First in the QA team to adopt AI-assisted test code generation; cut test authoring time by 30%.", "Wrote Copilot context prompts and instructions tailored to the Playwright POM framework, so the whole team generates code that follows its standards.", "Designed scenarios, test data and edge cases with ChatGPT and Claude AI, raising coverage by 25%.", "Turned plain-English feature descriptions into Playwright scripts, so non-technical stakeholders could contribute test cases.", "Used LLM-assisted log analysis for root-cause analysis, cutting debugging time by 40%."],
+    details: ["Use GitHub Copilot to assist with test code and repetitive automation tasks.", "Use ChatGPT and Claude AI to brainstorm scenarios, test data and edge cases.", "Review AI-generated suggestions against requirements and existing framework conventions before adopting them.", "Use AI assistance to help interpret logs and investigate failures; validate findings independently."],
     icon: Sparkles,
   },
   {
@@ -109,9 +110,9 @@ const projects = [
   },
   {
     id: "portfolio", number: "05", category: "Automation", title: "This Portfolio, Tested End to End",
-    summary: "The site you are reading has its own Playwright suite. Every push is built and tested in GitHub Actions before Vercel puts it live.",
+    summary: "A personal portfolio project demonstrating a modern Next.js interface and a place to showcase QA automation work.",
     tags: ["Playwright", "POM", "GitHub Actions", "Vercel", "Next.js"],
-    details: ["An end-to-end suite organised with the Page Object Model, running on desktop and mobile Chromium.", "Covers page load and console errors, navigation, filters, this pop-up, clipboard copy, the resume download and the mobile menu.", "GitHub Actions builds the production site and runs the suite on every push and pull request, keeping the HTML report.", "Vercel deploys main to production and gives every pull request a preview link."],
+    details: ["Built with Next.js and React components.", "Includes responsive navigation, project filters, interactive case-study dialogs and contact actions.", "Hosted on Vercel with source code maintained in GitHub.", "The portfolio can be extended with public demo repositories and verified automation examples."],
     bug: {
       issue: "After the hero card grew taller, its floating badges covered \"ALL CHECKS PASSED\" and the Re-run button.",
       found: "Spotted it in screenshots captured with Playwright for the README.",
@@ -124,13 +125,14 @@ const projects = [
 
 // Add one object per job, newest first. The first one is marked CURRENT.
 const experience = [
-  { period: "2022 — Present", role: "Senior QA Automation Engineer", company: "Intelegencia Pvt Ltd", points: [
-    "Built the team's first Playwright framework from scratch (JavaScript, POM, data-driven) and automated 30+ critical workflows, cutting manual regression by 40%.",
-    "Integrated automation with Jenkins and GitHub Actions for continuous test runs.",
-    "Raised suite stability to a 95%+ pass rate by fixing flaky tests with Trace Viewer, structured retries and optimised waits.",
-    "Led AI-assisted QA: 30% faster authoring with GitHub Copilot, 25% more coverage and 40% less debugging time with ChatGPT and Claude AI.",
-    "Tested REST APIs in Postman, validated data with SQL, and ran cross-browser regression on BrowserStack.",
-    "Worked in Agile/Scrum teams on sprint planning, backlog grooming and defect triage; mentored junior QA engineers.",
+  { period: "Aug 2022 — Present", role: "QA Automation Engineer", company: "Intelegencia Pvt Ltd", points: [
+    "Develop and maintain a Playwright automation framework using JavaScript, Page Object Model and data-driven testing.",
+    "Create and maintain automated UI tests, reusable page objects, utilities and test data.",
+    "Perform functional, smoke, regression and exploratory testing for web applications.",
+    "Test REST APIs using Postman and validate application data using SQL queries.",
+    "Support cross-browser and mobile testing across supported devices and environments.",
+    "Work with Jira, Azure DevOps, GitHub and CI/CD workflows using Jenkins and GitHub Actions.",
+    "Collaborate with developers and stakeholders in Agile/Scrum delivery, including defect reporting, triage and sprint activities."
   ] },
 ];
 
@@ -266,7 +268,7 @@ export default function Home() {
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">{profile.initials}</span><span>bhavya<span className="brand-dot">.</span></span></a>
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {[["About", "#about"], ["Skills", "#skills"], ["Projects", "#projects"], ["Experience", "#experience"]].map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["About", "#about"], ["Skills", "#skills"], ["Projects", "#projects"], ["Experience", "#experience"], ["Availability", "#availability"]].map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
         </nav>
       </header>
@@ -277,7 +279,7 @@ export default function Home() {
           <p className="hero-kicker">Hello, I'm</p>
           <h1>Bhavya<br /><span>Malik<span className="accent">.</span></span></h1>
           <h2>{profile.role}</h2>
-          <p className="hero-description">I build Playwright automation that teams can trust, and use AI tools to write tests faster, find edge cases earlier and ship with confidence.</p>
+          <p className="hero-description">I build maintainable Playwright automation, validate APIs and data, and help teams release reliable software with confidence.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
             {profile.resume && <a className="button button-ghost" href={profile.resume} download>Download resume <Download size={16} /></a>}
@@ -300,7 +302,7 @@ export default function Home() {
       <section className="about-section section-wrap" id="about">
         <SectionHeading eyebrow="01 / ABOUT ME" title={"Quality is not a phase.\nIt's the mindset."} description="A little about how I approach software quality." />
         <div className="about-grid">
-          <div className="about-main"><p className="about-lead">I&apos;m a Senior QA Automation Engineer and SDET with 4+ years of focused automation experience.</p><p>I specialise in Playwright with JavaScript. I built my team&apos;s first automation framework from scratch, using the Page Object Model and data-driven tests, and connected it to CI/CD so every change is checked. I pair automation with API, database, cross-browser and mobile testing to cover risk end to end.</p><p>I&apos;m also an early adopter of AI in testing: GitHub Copilot for test code, and ChatGPT and Claude AI for scenarios, test data and root-cause analysis. I&apos;ve tested e-learning, HRMS, US health insurance, travel and e-commerce products, and I&apos;m keen to join international product teams that care about quality.</p></div>
+          <div className="about-main"><p className="about-lead">I&apos;m a QA Automation Engineer with 4+ years of software testing experience, including 2.5+ years working with Playwright and JavaScript.</p><p>I work with a hybrid, data-driven automation approach using the Page Object Model, reusable utilities and structured test data. My testing experience also includes REST API validation with Postman, SQL/database checks, functional and regression testing, and practical mobile testing on iOS, Android and simulators.</p><p>I&apos;ve contributed to products across e-learning, HRMS, US health insurance, travel and CMS/e-commerce domains. I use AI tools such as GitHub Copilot, ChatGPT and Claude as assistants for test design and coding, while validating their output against requirements and expected behaviour.</p></div>
           <div className="stats-grid">{results.map((r) => <div className="stat-card" key={r.label}><strong>{r.value}<span>{r.suffix}</span></strong><small>{r.label}</small></div>)}</div>
         </div>
       </section>
@@ -337,8 +339,24 @@ export default function Home() {
         <div className="approach-panel"><div><span className="eyebrow">05 / MY APPROACH</span><h2>Good testing asks<br />better questions.</h2><p>I focus on understanding risk, choosing the right level of testing and making results useful to the whole team.</p></div><div className="approach-list"><div><span>01</span><p><b>Understand</b><small>Clarify requirements, workflows and risk.</small></p><Check /></div><div><span>02</span><p><b>Validate</b><small>Cover critical paths, edge cases and integrations.</small></p><Check /></div><div><span>03</span><p><b>Automate</b><small>Build reusable checks that are stable and maintainable.</small></p><Check /></div><div><span>04</span><p><b>Communicate</b><small>Share clear findings and actionable feedback.</small></p><Check /></div></div></div>
       </section>
 
+      <section className="availability-section section-wrap" id="availability">
+        <div className="availability-panel">
+          <div>
+            <span className="eyebrow">06 / WORKING TOGETHER</span>
+            <h2>Open to international<br />remote opportunities<span className="accent">.</span></h2>
+            <p>Based in India and interested in working with international product teams remotely. Open to full-time and contract opportunities, with flexibility to collaborate across time zones.</p>
+          </div>
+          <div className="availability-facts">
+            <div><span>LOCATION</span><b>India (IST)</b></div>
+            <div><span>WORK MODEL</span><b>Remote</b></div>
+            <div><span>ENGAGEMENT</span><b>Full-time / Contract</b></div>
+            <div><span>FOCUS</span><b>QA Automation · Playwright</b></div>
+          </div>
+        </div>
+      </section>
+
       <section className="contact-section section-wrap" id="contact">
-        <span className="eyebrow">06 / LET'S CONNECT</span><h2>Have a quality challenge<br />in mind<span className="accent">?</span></h2><p>I'm open to QA Automation Engineer opportunities and conversations with teams building great products.</p>
+        <span className="eyebrow">07 / LET'S CONNECT</span><h2>Have a quality challenge<br />in mind<span className="accent">?</span></h2><p>I'm open to QA Automation Engineer opportunities and conversations with teams building great products.</p>
         <ContactCards />
       </section>
 
@@ -353,6 +371,19 @@ export default function Home() {
             <p className="modal-summary">{selectedProject.summary}</p>
             <h3>Scope & approach</h3>
             <ul>{selectedProject.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+            {selectedProject.architecture && (
+              <>
+                <h3>Framework structure</h3>
+                <p className="architecture-note">A simplified view of how the framework components work together.</p>
+                <div className="architecture-flow">
+                  {selectedProject.architecture.map((layer, index) => (
+                    <div className="architecture-step" key={layer}>
+                      <span>0{index + 1}</span><b>{layer}</b>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
             {selectedProject.bug && (<>
               <h3>A tricky bug I caught</h3>
               <div className="bug-story">

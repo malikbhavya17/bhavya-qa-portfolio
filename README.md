@@ -3,7 +3,7 @@
 [![Playwright tests](https://github.com/malikbhavya17/bhavya-qa-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/malikbhavya17/bhavya-qa-portfolio/actions/workflows/playwright.yml)
 [![Live site](https://img.shields.io/badge/live-bhavya--qa--portfolio.vercel.app-b7f36b?logo=vercel&logoColor=white)](https://bhavya-qa-portfolio.vercel.app)
 
-**Senior QA Automation Engineer · SDET** with 4+ years of Playwright automation and AI-assisted testing.
+**QA Automation Engineer · SDET** with 4+ years in software testing, including 2.5+ years of Playwright automation with JavaScript.
 This repository is my portfolio site, **and it is tested the way I test products**: an end-to-end Playwright suite runs on every push and pull request before anything goes live.
 
 ### 👉 [bhavya-qa-portfolio.vercel.app](https://bhavya-qa-portfolio.vercel.app)
@@ -25,7 +25,7 @@ The suite lives in [`tests/`](tests) and follows the **Page Object Model**: sele
 | Page load | Title and hero render, every section exists, **no JavaScript or console errors** |
 | Hero test runner | The animated checks finish on "ALL CHECKS PASSED · 5/5" |
 | Layout regression | Floating badges never cover the runner's status or Re-run button (a real bug this suite caught) |
-| Navigation | Each nav link scrolls its section into view and updates the URL |
+| Navigation | Each nav link (including Availability) scrolls its section into view and updates the URL |
 | Case studies | Filters narrow and restore the list; the pop-up pages with Next/Previous and arrow keys and closes with Esc; no placeholder text |
 | Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard; footer and case study link to this repository |
 | Resume | The download is served as a PDF |
@@ -35,11 +35,12 @@ The suite lives in [`tests/`](tests) and follows the **Page Object Model**: sele
 
 ## What's on the site
 
-- **Animated test-runner hero** with key results (30+ workflows automated, 40% less manual regression)
-- **Results**: 95%+ stable pass rate, 30% faster authoring with GitHub Copilot, 25% more coverage, 40% less debugging time
-- **Skills and tools**, including AI-enabled QA, with how often I use each tool
-- **Case studies** with filters and a "tricky bug I caught" story
-- **Experience and education**, and contact cards with one-click copy and a resume download
+- **Animated test-runner hero** with experience at a glance
+- **Core strengths**: Page Object Model framework design, REST API testing, SQL validation and CI/CD
+- **Skills and tools**, including AI-assisted QA, with how often I use each tool
+- **Case studies** with filters, a framework-structure diagram and a "tricky bug I caught" story
+- **Experience and education**, plus availability for international remote work
+- **Contact cards** with one-click copy and a resume download
 
 ## Tech stack
 
