@@ -79,3 +79,8 @@
 .education-list small{display:block;color:#859198;font-size:11px}
 @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.skills-grid{grid-template-columns:1fr 1fr}}
+
+/* Keep the floating chips clear of the taller test-runner card */
+.chip-playwright{top:18px;right:0}
+.chip-quality{bottom:22px;left:0}
+@media(max-width:650px){.chip-playwright{top:0;right:-5px}.chip-quality{bottom:0;left:-4px}}

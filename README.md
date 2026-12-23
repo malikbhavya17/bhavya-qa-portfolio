@@ -1,38 +1,82 @@
 # Bhavya Malik — QA Automation Engineer Portfolio
 
-A responsive, dark-themed portfolio built with Next.js App Router and React. Includes project filters, interactive case-study modals, responsive navigation and contact links.
+[![Playwright tests](https://github.com/malikbhavya17/bhavya-qa-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/malikbhavya17/bhavya-qa-portfolio/actions/workflows/playwright.yml)
+[![Live site](https://img.shields.io/badge/live-bhavya--qa--portfolio.vercel.app-b7f36b?logo=vercel&logoColor=white)](https://bhavya-qa-portfolio.vercel.app)
 
-## Before publishing — personalize these details
+**Senior QA Automation Engineer · SDET** with 4+ years of Playwright automation and AI-assisted testing.
+This repository is my portfolio site, **and it is tested the way I test products**: an end-to-end Playwright suite runs on every push and pull request before anything goes live.
 
-The `profile` object near the top of `app/page.jsx` holds your contact details:
+### 👉 [bhavya-qa-portfolio.vercel.app](https://bhavya-qa-portfolio.vercel.app)
 
-- `email`, `linkedin`, `github`: your contact links (already filled in).
+<p align="center">
+  <img src="docs/screenshot.png" alt="Portfolio home page on desktop" width="74%" />
+  &nbsp;
+  <img src="docs/screenshot-mobile.png" alt="Portfolio home page on mobile" width="22%" />
+</p>
 
-Also review the experience period and all portfolio statements for accuracy. The case studies are generalized examples, not claims about publicly released client projects. Add a resume PDF under `public/` and a download link if you want to make your CV available publicly.
+---
 
-## Run locally
+## How it's tested
 
-Requirements: Node.js 20.9 or later.
+The suite lives in [`tests/`](tests) and follows the **Page Object Model**: selectors and actions sit in [`tests/pages/PortfolioPage.js`](tests/pages/PortfolioPage.js), and the specs read like test cases.
+
+| Area | What the tests check |
+|---|---|
+| Page load | Title and hero render, every section exists, **no JavaScript or console errors** |
+| Hero test runner | The animated checks finish on "ALL CHECKS PASSED · 5/5" |
+| Layout regression | Floating badges never cover the runner's status or Re-run button (a real bug this suite caught) |
+| Navigation | Each nav link scrolls its section into view and updates the URL |
+| Case studies | Filters narrow and restore the list; the pop-up pages with Next/Previous and arrow keys and closes with Esc; no placeholder text |
+| Contact | Email, LinkedIn and GitHub links are well-formed; **Copy** really puts the email on the clipboard |
+| Resume | The download is served as a PDF |
+| Mobile (Pixel 7) | The menu opens, navigates and closes; nothing overflows the screen |
+
+**In CI** ([`.github/workflows/playwright.yml`](.github/workflows/playwright.yml)), GitHub Actions installs dependencies, builds the production site, runs the suite on desktop and mobile Chromium, and uploads the HTML report as an artifact. Failed tests retry once with a trace recorded for debugging.
+
+## What's on the site
+
+- **Animated test-runner hero** with key results (30+ workflows automated, 40% less manual regression)
+- **Results**: 95%+ stable pass rate, 30% faster authoring with GitHub Copilot, 25% more coverage, 40% less debugging time
+- **Skills and tools**, including AI-enabled QA, with how often I use each tool
+- **Case studies** with filters and a "tricky bug I caught" story
+- **Experience and education**, and contact cards with one-click copy and a resume download
+
+## Tech stack
+
+| | |
+|---|---|
+| Site | Next.js (App Router), React, plain CSS, lucide-react icons |
+| Testing | Playwright Test (JavaScript), Page Object Model |
+| CI | GitHub Actions |
+| Hosting | Vercel: `main` deploys to production, every pull request gets a preview |
+
+## Run it locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
-npm run dev
+npx playwright install chromium   # first time only
+npm run dev                       # http://localhost:3000
+npm test                          # run the Playwright suite
+npm run test:report               # open the last HTML report
 ```
 
-Open http://localhost:3000.
+## Project structure
 
-To check a production build:
-
-```bash
-npm run build
-npm run start
+```
+app/
+  page.jsx          # page content and components (edit your details at the top)
+  layout.jsx        # page title and description
+  globals.css       # styles
+public/resume.pdf   # downloadable CV
+tests/
+  pages/PortfolioPage.js   # page object
+  portfolio.spec.js        # end-to-end specs
+playwright.config.js       # desktop + mobile projects, local/CI web server
+.github/workflows/         # CI pipeline
 ```
 
-## Deploy to Vercel
+## Contact
 
-1. Create a GitHub repository and push this project.
-2. Sign in to Vercel with GitHub.
-3. Select **Add New → Project**, import the repository and deploy using the detected Next.js settings.
-4. Vercel will provide a free `*.vercel.app` address. Choose a project slug such as `bhavya-qa-portfolio` if it is available.
-
-No environment variables are required for this starter.
+[LinkedIn](https://www.linkedin.com/in/bhavyamalik57) · [malikbhavya17@gmail.com](mailto:malikbhavya17@gmail.com) · [Resume (PDF)](https://bhavya-qa-portfolio.vercel.app/resume.pdf)
