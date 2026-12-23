@@ -21,7 +21,7 @@ const profile = {
   phone: "", // Optional: e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
   linkedin: "https://www.linkedin.com/in/bhavyamalik57",
   github: "https://github.com/malikbhavya17",
-  resume: "/resume.pdf", // TODO: put your CV at public/resume.pdf
+  resume: "/resume.pdf", // Your CV lives at public/resume.pdf; replace that file to update it.
   experience: "4+ years",
 };
 
