@@ -20,6 +20,7 @@ const profile = {
   phone: "", // Optional: e.g. "+91 98xxxxxxx". Leave "" to hide the phone card.
   linkedin: "https://www.linkedin.com/in/bhavyamalik57",
   github: "https://github.com/malikbhavya17",
+  repo: "https://github.com/malikbhavya17/bhavya-qa-portfolio", // this site's source code
   resume: "/resume.pdf", // Your CV lives at public/resume.pdf; replace that file to update it.
   experience: "4+ years",
 };
@@ -105,6 +106,19 @@ const projects = [
     tags: ["BrowserStack", "Chrome", "Firefox", "Edge", "Mobile"],
     details: ["Ran cross-browser and cross-platform regression across Chrome, Firefox and Edge on BrowserStack.", "Tested mobile app journeys, layouts and device-specific behaviour.", "Covered functional, regression, smoke, sanity and exploratory testing.", "Logged reproducible defects with clear evidence and expected results."],
     icon: MonitorSmartphone,
+  },
+  {
+    id: "portfolio", number: "05", category: "Automation", title: "This Portfolio, Tested End to End",
+    summary: "The site you are reading has its own Playwright suite. Every push is built and tested in GitHub Actions before Vercel puts it live.",
+    tags: ["Playwright", "POM", "GitHub Actions", "Vercel", "Next.js"],
+    details: ["An end-to-end suite organised with the Page Object Model, running on desktop and mobile Chromium.", "Covers page load and console errors, navigation, filters, this pop-up, clipboard copy, the resume download and the mobile menu.", "GitHub Actions builds the production site and runs the suite on every push and pull request, keeping the HTML report.", "Vercel deploys main to production and gives every pull request a preview link."],
+    bug: {
+      issue: "After the hero card grew taller, its floating badges covered \"ALL CHECKS PASSED\" and the Re-run button.",
+      found: "Spotted it in screenshots captured with Playwright for the README.",
+      outcome: "Repositioned the badges and added a regression test that checks they never overlap; it fails on the old layout and passes on the fix.",
+    },
+    link: { label: "View source on GitHub", href: profile.repo },
+    icon: Github,
   },
 ];
 
@@ -328,7 +342,7 @@ export default function Home() {
         <ContactCards />
       </section>
 
-      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark">{profile.initials}</span><span>bhavya<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} {profile.name} · Built for quality.</span><a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={14} /></a></footer>
+      <footer className="site-footer"><a className="brand" href="#home"><span className="brand-mark">{profile.initials}</span><span>bhavya<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} {profile.name} · Built for quality · <a className="footer-source" href={profile.repo} target="_blank" rel="noreferrer"><Github size={12} /> View source on GitHub</a></span><a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={14} /></a></footer>
 
       {selectedProject && (
         <div className="modal-backdrop" role="presentation" onClick={closeModal}>
@@ -349,6 +363,7 @@ export default function Home() {
             </>)}
             <h3>Tools</h3>
             <div className="project-tags">{selectedProject.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            {selectedProject.link && <a className="modal-link" href={selectedProject.link.href} target="_blank" rel="noreferrer"><Github size={14} /> {selectedProject.link.label} <ArrowUpRight size={14} /></a>}
             {count > 1 && (
               <div className="modal-nav">
                 <button onClick={() => step(-1)}><ArrowLeft size={14} /> Previous</button>

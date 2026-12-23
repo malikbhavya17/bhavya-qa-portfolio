@@ -133,6 +133,16 @@ test.describe("Contact and resume", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
   });
 
+  test("footer and case study link to this site's source code", async ({ page }) => {
+    const repo = /^https:\/\/github\.com\/malikbhavya17\/bhavya-qa-portfolio$/;
+    await portfolio.goto();
+    await expect(page.locator(".site-footer").getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", repo);
+
+    await portfolio.openCaseStudy(await portfolio.projectCards.count() - 1);
+    await expect(portfolio.modalTitle).toHaveText(/This Portfolio/);
+    await expect(portfolio.modal.getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", repo);
+  });
+
   test("resume is served as a PDF", async ({ request }) => {
     await portfolio.goto();
     const href = await portfolio.resumeButton.getAttribute("href");
